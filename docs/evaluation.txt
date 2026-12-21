@@ -1,0 +1,13 @@
+Tools  Calls  Done    Request
+pass   pass   pass    Add task Finish lab report due tomorrow
+pass   pass   pass    Complete task 1
+pass   pass   pass    Remember I study at 4 pm
+pass   pass   pass    Schedule a team meeting tomorrow at 4 pm for 30 minutes
+pass   pass   pass    Remind me to pack my laptop tomorrow at 9 am
+pass   pass   pass    Draft email to priya@example.com about Lab: Please share your notes
+pass   pass   pass    Research recursion, plan 3 days of study, then email the plan to priya@example.com
+Ordered tool accuracy   7/7 (100.0%)
+Exact calls with args   7/7 (100.0%)
+Task completion rate    7/7 (100.0%)
+Latency per request     median 1.187 ms, p95 2.737 ms
+Tokens and API cost     0 input, 0 output, USD 0.000000

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1040" width="1100" height="1040" role="img" aria-labelledby="title desc">
+  <title id="title">Study desk personal assistant architecture</title>
+  <desc id="desc">The student uses a dashboard or terminal. The orchestrator retrieves memory and asks a planning agent to use a language model or offline rules. Reflection checks the plan. The executor resolves dependencies and pauses for human approval. Registered tools reach the four specialist agents. Results return through reflection to the student. Errors trigger a bounded retry, fallback or stop.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10 2.6 5Z" fill="#116b5b"/>
+    </marker>
+    <marker id="return" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10 2.6 5Z" fill="#526779"/>
+    </marker>
+    <style>
+      text{font-family:"Liberation Sans",Arial,sans-serif;text-anchor:middle;fill:#183d36}
+      .head{font-size:24px;font-weight:bold}
+      .body{font-size:20px;fill:#385651}
+      .tag{font-size:17px;font-weight:bold;letter-spacing:2px;fill:#246b5f}
+      .label{font-size:19px;font-weight:bold;fill:#526779}
+      .primary{fill:#e2f2ed;stroke:#70a99a;stroke-width:1.6}
+      .side{fill:#f6f7f3;stroke:#b6c9c2;stroke-width:1.6}
+      .dark{fill:#104e44}
+      .white{fill:white}
+      .warm{fill:#fff1d4;stroke:#e6ad47;stroke-width:1.8}
+      .line,.both,.back{fill:none;stroke:#116b5b;stroke-width:3;stroke-linejoin:round;marker-end:url(#arrow)}
+      .both{marker-start:url(#arrow)}
+      .back{stroke:#526779;stroke-dasharray:9 6;marker-end:url(#return)}
+    </style>
+  </defs>
+  <rect width="1100" height="1040" rx="20" fill="white"/>
+  <g>
+    <path class="line" d="M30 40H99"/>
+    <text class="body" x="186" y="47">Control flow</text>
+    <path class="back" d="M30 82H99"/>
+    <text class="body" x="202" y="89">Results &amp; review</text>
+    <path class="both" d="M550 109V146"/>
+    <path class="line" d="M550 240V277"/>
+    <path class="line" d="M550 371V408"/>
+    <path class="line" d="M550 502V539"/>
+    <path class="line" d="M550 633V670"/>
+    <path class="both" d="M301 193H363"/>
+    <path class="both" d="M301 324H363"/>
+    <path class="both" d="M301 586H363"/>
+    <path class="both" d="M737 586H797"/>
+    <path class="back" d="M737 439H833V193H737"/>
+    <text class="label" x="940" y="292">Reviewed</text>
+    <text class="label" x="940" y="318">answer</text>
+    <path class="back" d="M1024 844H1081V480H737"/>
+    <text class="label" x="945" y="464">Tool results</text>
+    <path class="line" d="M550 764V802"/>
+  </g>
+  <rect x="366" y="16" width="368" height="90" rx="14" class="dark"/>
+  <text class="head white" x="550" y="53">01  User interface</text>
+  <text class="body white" x="550" y="83">Student · dashboard or terminal</text>
+  <rect x="366" y="149" width="368" height="90" rx="14" class="primary"/>
+  <text class="head" x="550" y="185">04  Orchestrator agent</text>
+  <text class="body" x="550" y="216">Manage the run and its state</text>
+  <rect x="366" y="280" width="368" height="90" rx="14" class="primary"/>
+  <text class="head" x="550" y="316">03  Planning agent</text>
+  <text class="body" x="550" y="347">Build ordered steps and links</text>
+  <rect x="366" y="411" width="368" height="90" rx="14" class="primary"/>
+  <text class="head" x="550" y="447">08  Reflection agent</text>
+  <text class="body" x="550" y="478">Check the plan and refine results</text>
+  <rect x="366" y="542" width="368" height="90" rx="14" class="primary"/>
+  <text class="head" x="550" y="578">09  Execution engine</text>
+  <text class="body" x="550" y="609">Resolve inputs and run in order</text>
+  <rect x="366" y="673" width="368" height="90" rx="14" class="primary"/>
+  <text class="head" x="550" y="709">06  Tool calling</text>
+  <text class="body" x="550" y="740">JSON schemas · allowed functions</text>
+  <rect x="13" y="137" width="285" height="113" rx="14" class="side"/>
+  <text class="head" x="155" y="172">07  Memory system</text>
+  <text class="body" x="155" y="202">Five recent turns in RAM</text>
+  <text class="body" x="155" y="228">SQLite history and settings</text>
+  <rect x="13" y="268" width="285" height="113" rx="14" class="side"/>
+  <text class="head" x="155" y="303">02  LLM reasoning</text>
+  <text class="body" x="155" y="333">Responses API or</text>
+  <text class="body" x="155" y="359">offline language rules</text>
+  <rect x="13" y="520" width="285" height="133" rx="14" class="warm"/>
+  <text class="head" x="155" y="555">11  Human approval</text>
+  <text class="body" x="155" y="586">Preview the exact email.</text>
+  <text class="body" x="155" y="612">Approve once or decline</text>
+  <text class="body" x="155" y="637">through the interface.</text>
+  <rect x="800" y="520" width="249" height="133" rx="14" class="warm"/>
+  <text class="head" x="924" y="555">10  Error handling</text>
+  <text class="body" x="924" y="586">Retry a lookup once,</text>
+  <text class="body" x="924" y="612">use local notes or</text>
+  <text class="body" x="924" y="637">stop the sequence.</text>
+  <rect x="14" y="805" width="1032" height="219" rx="18" fill="#f2f6f4" stroke="#b6c9c2" stroke-width="2"/>
+  <text class="tag" x="530" y="844">05   SPECIALISED AGENTS</text>
+  <path d="M272 866V1000M530 866V1000M788 866V1000" fill="none" stroke="#c4d7cf" stroke-width="2"/>
+  <g>
+    <text class="head" x="143" y="894">Task management</text>
+    <text class="body" x="143" y="928">To-do lists and</text>
+    <text class="body" x="143" y="954">study schedules</text>
+    <text class="label" x="143" y="991">Tasks + calendar</text>
+    <text class="head" x="401" y="894">Calendar</text>
+    <text class="body" x="401" y="928">Meetings, conflicts</text>
+    <text class="body" x="401" y="954">and reminders</text>
+    <text class="label" x="401" y="991">SQLite events</text>
+    <text class="head" x="659" y="894">Email</text>
+    <text class="body" x="659" y="928">Read, draft and</text>
+    <text class="body" x="659" y="954">simulate delivery</text>
+    <text class="label" x="659" y="991">Local mailbox</text>
+    <text class="head" x="917" y="894">Research</text>
+    <text class="body" x="917" y="928">Search course notes</text>
+    <text class="body" x="917" y="954">or public sources</text>
+    <text class="label" x="917" y="991">Wikipedia + PyPI</text>
+  </g>
+</svg>

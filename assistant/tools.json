@@ -1,0 +1,127 @@
+{
+  "add_task": {
+    "description": "Create a local to-do. Optional due date in YYYY-MM-DD.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 200},
+        "due": {"type": "string", "maxLength": 10}
+      },
+      "required": ["title"]
+    }
+  },
+  "list_tasks": {
+    "description": "List all to-dos and their IDs.",
+    "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+  },
+  "complete_task": {
+    "description": "Mark a task complete by ID.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"task_id": {"type": "integer", "minimum": 1, "maximum": 2147483647}},
+      "required": ["task_id"]
+    }
+  },
+  "list_events": {
+    "description": "Show the local calendar, including meetings, study and reminders.",
+    "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+  },
+  "schedule_meeting": {
+    "description": "Reserve a meeting locally. Default 60 minutes. No invitations.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 200},
+        "start": {"type": "string", "description": "YYYY-MM-DDTHH:MM, local time"},
+        "minutes": {"type": "integer", "minimum": 1, "maximum": 1440}
+      },
+      "required": ["title", "start"]
+    }
+  },
+  "set_reminder": {
+    "description": "Save a local reminder for a specific time.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 200},
+        "start": {"type": "string", "description": "YYYY-MM-DDTHH:MM, local time"}
+      },
+      "required": ["title", "start"]
+    }
+  },
+  "research": {
+    "description": "Look up a public topic. For PyPI metadata use the query 'package NAME'.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 150}},
+      "required": ["query"]
+    }
+  },
+  "study_plan": {
+    "description": "Schedule study sessions from tomorrow, default 3 days. Use $N for a prior research result.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "topic": {"type": "string", "minLength": 1, "maxLength": 150},
+        "days": {"type": "integer", "minimum": 1, "maximum": 14},
+        "resource": {"type": "string", "maxLength": 1000}
+      },
+      "required": ["topic"]
+    }
+  },
+  "list_emails": {
+    "description": "Show messages in a demo folder. Default inbox.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"folder": {"type": "string", "enum": ["inbox", "drafts", "sent"]}}
+    }
+  },
+  "read_email": {
+    "description": "Read a demo message and mark as read.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"email_id": {"type": "integer", "minimum": 1, "maximum": 2147483647}},
+      "required": ["email_id"]
+    }
+  },
+  "draft_email": {
+    "description": "Save a local email draft. Use $N for the entire result of a previous step N.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "to": {"type": "string", "minLength": 5, "maxLength": 254},
+        "subject": {"type": "string", "minLength": 1, "maxLength": 200},
+        "body": {"type": "string", "minLength": 1, "maxLength": 8000}
+      },
+      "required": ["to", "subject", "body"]
+    }
+  },
+  "send_email": {
+    "description": "Request approval for a simulated send. Use $N to send the exact result of step N.",
+    "approval": true,
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "to": {"type": "string", "minLength": 5, "maxLength": 254},
+        "subject": {"type": "string", "minLength": 1, "maxLength": 200},
+        "body": {"type": "string", "minLength": 1, "maxLength": 8000}
+      },
+      "required": ["to", "subject", "body"]
+    }
+  },
+  "remember": {
+    "description": "Save study_time as HH:MM, session_minutes as an integer from 10 to 180, or name as text.",
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "key": {"type": "string", "enum": ["study_time", "session_minutes", "name"]},
+        "value": {"type": ["string", "integer"], "maxLength": 60}
+      },
+      "required": ["key", "value"]
+    }
+  },
+  "recall": {
+    "description": "Show preferences and recent user requests.",
+    "parameters": {"type": "object", "properties": {}, "additionalProperties": false}
+  }
+}
